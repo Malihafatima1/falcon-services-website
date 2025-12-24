@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Falcon Services – Online Ticket & Government Assistance</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Falcon Services provides WhatsApp-based assistance for railway ticket booking, government documents, scholarships, exams, and professional design & printing."
+    />
+    <meta
+      name="keywords"
+      content="railway ticket booking, PAN card apply, voter ID, scholarships, exam applications, Falcon Services"
+    />
+    <meta name="author" content="Falcon Services" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", system-ui, -apple-system, Segoe UI, sans-serif;
+        line-height: 1.6;
+        color: #0f172a;
+        background: #f9fafb;
+        scroll-behavior: smooth;
+      }
+      /* Global image styling */
+      img {
+        width: 100%;
+        height: auto;
+        border-radius: 1rem;
+        object-fit: cover;
+      }
+
+      /* Layout helpers */
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+      section {
+        padding: 4.5rem 0;
+      }
+      h2.section-title {
+        font-size: 2rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 2.5rem;
+        color: #111827;
+      }
+
+      /* Header / Nav */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #ffffffcc;
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1.4rem;
+        color: #0f766e;
+        letter-spacing: 0.04em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.95rem;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: #111827;
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        transition: 0.2s;
+      }
+      .nav-links a:hover {
+        background: #0f766e;
+        color: #fff;
+      }
+      .nav-cta {
+        text-decoration: none;
+        background: #16a34a;
+        color: #fff;
+        padding: 0.45rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+        white-space: nowrap;
+      }
+      .nav-cta:hover {
+        background: #15803d;
+      }
+
+      /* Mobile nav */
+      .nav-toggle {
+        display: none;
+        border: 0;
+        background: none;
+        font-size: 1.4rem;
+      }
+
+      /* Hero */
+      .hero {
+        background: radial-gradient(
+          circle at top left,
+          #0ea5e9 0,
+          #1d4ed8 40%,
+          #0f172a 90%
+        );
+        color: #e5e7eb;
+        padding: 4.5rem 0 4rem;
+      }
+      .hero-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 4vw, 2.9rem);
+        line-height: 1.15;
+        margin-bottom: 1rem;
+        color: #f9fafb;
+      }
+      .hero p {
+        max-width: 30rem;
+        margin-bottom: 1.8rem;
+        color: #e5e7eb;
+      }
+      .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 1.5rem;
+      }
+      .badge {
+        background: #0f172a80;
+        border: 1px solid #38bdf8;
+        border-radius: 999px;
+        padding: 0.25rem 0.7rem;
+        font-size: 0.78rem;
+      }
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.7rem 1.3rem;
+        border-radius: 999px;
+        border: none;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .btn-primary {
+        background: #22c55e;
+        color: #052e16;
+        box-shadow: 0 8px 22px rgba(34, 197, 94, 0.45);
+      }
+      .btn-primary:hover {
+        background: #16a34a;
+      }
+      .btn-outline {
+        border: 1px solid rgba(187, 144, 144, 0.6);
+        color: #1d1515;
+        background: transparent;
+      }
+
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: #ffffff;
+      }
+
+      .btn-outline:hover {
+        background: #e5e7eb;
+        color: #0f172a;
+      }
+      .hero-note {
+        font-size: 0.8rem;
+        opacity: 0.8;
+        margin-top: 0.8rem;
+      }
+      .hero-img {
+        border-radius: 1.4rem;
+        overflow: hidden;
+        box-shadow: 0 25px 60px rgba(15, 23, 42, 0.6);
+        transition: transform 0.35s ease, box-shadow 0.35s ease;
+      }
+
+      .hero-img:hover {
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 35px 80px rgba(15, 23, 42, 0.75);
+      }
+
+      .detail img {
+  border-radius: 1.2rem;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.detail img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 24px 55px rgba(15, 23, 42, 0.25);
+}
+
+
+      /* Services overview */
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 1.5rem;
+      }
+      .service-card {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 1.1rem 1rem;
+        border: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        transition: 0.2s;
+        text-decoration: none;
+        color: inherit;
+      }
+      .service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+        border-color: #0f766e33;
+      }
+      .service-card h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #111827;
+      }
+      .service-card p {
+        font-size: 0.88rem;
+        color: #4b5563;
+      }
+      .tag {
+        font-size: 0.75rem;
+        color: #0f766e;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      /* Two-column detail sections */
+      .detail {
+        background: #f1f5f9;
+        margin-bottom: 1.75rem;
+        border-radius: 1.2rem;
+        padding: 1.5rem 1.25rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 1.5rem;
+        align-items: center;
+      }
+      .detail h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        color: #0f172a;
+      }
+      .detail ul {
+        padding-left: 1.2rem;
+        font-size: 0.9rem;
+        color: #374151;
+      }
+      .detail li {
+        margin-bottom: 0.3rem;
+      }
+      .detail-small {
+        font-size: 0.8rem;
+        color: #6b7280;
+        margin-top: 0.4rem;
+      }
+
+      /* Simple columns */
+      .three-cols {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.3rem;
+      }
+      .box {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 1.2rem 1.1rem;
+        border: 1px solid #e5e7eb;
+        font-size: 0.9rem;
+      }
+      .box h3 {
+        font-size: 1.05rem;
+        margin-bottom: 0.4rem;
+        color: #111827;
+      }
+      .box ul {
+        padding-left: 1.2rem;
+      }
+      .box li {
+        margin-bottom: 0.25rem;
+      }
+
+      /* Contact strip */
+      .contact-strip {
+        background: #0f172a;
+        color: #e5e7eb;
+        padding: 2.5rem 0;
+      }
+      .contact-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.2rem;
+      }
+      .contact-numbers {
+        font-size: 0.9rem;
+      }
+      .contact-numbers strong {
+        color: #bbf7d0;
+      }
+
+      footer {
+        background: #020617;
+        color: #9ca3af;
+        text-align: center;
+        padding: 1.2rem 0;
+        font-size: 0.8rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .hero-inner,
+        .detail {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 4rem;
+        }
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          background: #fff;
+          position: absolute;
+          top: 56px;
+          right: 1rem;
+          box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+          border-radius: 0.75rem;
+          padding: 0.6rem;
+          width: 190px;
+        }
+        .nav-links.show {
+          display: flex;
+        }
+        .nav-toggle {
+          display: block;
+        }
+        .nav-cta {
+          display: none;
+        }
+        section {
+          padding: 3.25rem 0;
+        }
+        .detail {
+          padding: 1.2rem 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">Falcon Services</div>
+        <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+        <nav class="nav-links" id="navLinks">
+          <a href="#home">Home</a>
+          <a href="#railway">Railway Tickets</a>
+          <a href="#documents">Govt Documents</a>
+          <a href="#design">Design & Printing</a>
+          <a href="#scholarships">Scholarships</a>
+          <a href="#exams">Exam Help</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="https://wa.me/917204795308" class="nav-cta">WhatsApp Now</a>
+      </div>
+    </header>
+
+    <main id="home">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div>
+            <h1>Hassle‑Free Help for Tickets, Documents & Exams</h1>
+            <p>
+              Falcon Services provides fast WhatsApp assistance for railway
+              tickets, government documents, scholarships, exam applications,
+              and professional design & printing.
+            </p>
+            <div class="hero-badges">
+              <span class="badge">WhatsApp‑based support</span>
+              <span class="badge">Safe & Transparent</span>
+              <span class="badge">7 Days a Week</span>
+            </div>
+            <div class="hero-cta-row">
+              <a href="https://wa.me/917204795308" class="btn btn-primary"
+                >Message on WhatsApp</a
+              >
+              <a href="#services" class="btn btn-outline">View All Services</a>
+            </div>
+            <p class="hero-note">
+              Primary WhatsApp: +91 72047 95308 • Timings: 6 AM – 11 PM
+            </p>
+          </div>
+          <div class="hero-img">
+            <!-- Railway poster as strong trust visual -->
+            <img
+              src="images/railway.png"
+              alt="Railway Ticket Booking – Falcon Services"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES OVERVIEW -->
+      <section id="services">
+        <div class="container">
+          <h2 class="section-title">Services by Falcon Services</h2>
+          <div class="service-grid">
+            <a href="#railway" class="service-card">
+              <span class="tag">Travel</span>
+              <h3>Railway Ticket Booking</h3>
+              <p>
+                Instant status check, Tatkal, seat & berth selection, waitlist /
+                RAC updates.
+              </p>
+            </a>
+            <a href="#documents" class="service-card">
+              <span class="tag">Documents</span>
+              <h3>Government Document Services</h3>
+              <p>
+                PAN card, PAN–Aadhaar link, voter ID registration and
+                corrections.
+              </p>
+            </a>
+            <a href="#design" class="service-card">
+              <span class="tag">Design</span>
+              <h3>Design & Printing</h3>
+              <p>
+                Wedding cards, greeting cards, menus, visiting cards, posters &
+                banners.
+              </p>
+            </a>
+            <a href="#scholarships" class="service-card">
+              <span class="tag">Education</span>
+              <h3>Scholarships & Educational Loans</h3>
+              <p>
+                Assistance for SSP, NSP, KMDC and other student financial aid
+                programs.
+              </p>
+            </a>
+            <a href="#exams" class="service-card">
+              <span class="tag">Careers</span>
+              <h3>Government Exam Applications</h3>
+              <p>
+                UPSC, SSC, RRB, Banking, KPSC, Police, NET, Defence and more.
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- RAILWAY -->
+      <section id="railway">
+        <div class="container">
+          <div class="detail">
+            <div>
+              <h3>Railway Ticket Booking Assistance</h3>
+              <p>
+                Book train tickets quickly through WhatsApp without standing in
+                queues or struggling with forms.
+              </p>
+              <ul>
+                <li>Instant status check and booking</li>
+                <li>Tatkal booking with seat & berth selection</li>
+                <li>Waitlist & RAC ticket confirmation updates</li>
+                <li>Available 7 days a week, 6 AM – 11 PM</li>
+              </ul>
+              <p class="detail-small">
+                Numbers: +91 81051 24566 • +91 72047 95308
+              </p>
+              <div class="hero-cta-row" style="margin-top: 0.7rem">
+                <a class="btn btn-primary" href="https://wa.me/918105124566"
+                  >WhatsApp 81051 24566</a
+                >
+                <a class="btn btn-outline" href="https://wa.me/917204795308"
+                  >WhatsApp 72047 95308</a
+                >
+              </div>
+            </div>
+            <div>
+              <img
+                src="images/railway.png"
+                alt="Railway Ticket Booking Poster"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOCUMENTS -->
+      <section id="documents">
+        <div class="container">
+          <h2 class="section-title">Government Document Services</h2>
+          <div class="detail">
+            <div>
+              <h3>Easy, Trusted Online Applications</h3>
+              <p>
+                Falcon Services helps you submit correct applications on
+                official portals and avoid rejections.
+              </p>
+              <ul>
+                <li>Guidance on required documents and eligibility</li>
+                <li>Online form filling and document upload</li>
+                <li>Status tracking and update information</li>
+              </ul>
+              <p class="detail-small">
+                For application support WhatsApp only: +91 72047 95308
+              </p>
+            </div>
+            <div>
+              <img
+                src="images/documents.png"
+                alt="Government Document Services Poster"
+              />
+            </div>
+          </div>
+
+          <div class="three-cols">
+            <div class="box">
+              <h3>PAN Card Apply</h3>
+              <ul>
+                <li>New PAN card application</li>
+                <li>Correction / update in PAN</li>
+                <li>Individual & student PAN</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>PAN – Aadhaar Link</h3>
+              <ul>
+                <li>Mandatory PAN–Aadhaar linking</li>
+                <li>Avoid PAN inactivation & penalties</li>
+                <li>Quick & secure online process</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Voter ID Card Apply</h3>
+              <ul>
+                <li>New voter ID registration</li>
+                <li>Name / address / DOB correction</li>
+                <li>EPIC card assistance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESIGN & PRINTING -->
+      <section id="design">
+        <div class="container">
+          <h2 class="section-title">Design & Printing Services</h2>
+          <div class="detail">
+            <div>
+              <h3>Creative Designs for Every Occasion</h3>
+              <p>
+                Professional graphic design and printing to make your
+                invitations and marketing look premium.
+              </p>
+              <ul>
+                <li>Wedding cards – traditional & modern invitations</li>
+                <li>
+                  Greeting cards – birthday, anniversary, festival, special
+                  events
+                </li>
+                <li>
+                  Menu cards – restaurant & event menus, premium or simple
+                  layouts
+                </li>
+                <li>
+                  Visiting / name cards – business & personal, modern and
+                  minimal
+                </li>
+                <li>Opening invitations, posters, flyers and banners</li>
+              </ul>
+              <p class="detail-small">
+                Design & order support: +91 90190 51337 • +91 72047 95308
+              </p>
+            </div>
+            <div>
+              <img
+                src="images/design-print.png"
+                alt="Design and Printing Services Poster"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCHOLARSHIPS -->
+      <section id="scholarships">
+        <div class="container">
+          <h2 class="section-title">Scholarships & Educational Loans</h2>
+          <div class="detail">
+            <div>
+              <h3>Support for State & Central Schemes</h3>
+              <p>
+                Students and parents get clear guidance to apply for
+                scholarships and education loans without confusion.
+              </p>
+              <ul>
+                <li>Eligibility check and document list</li>
+                <li>Online application filling on official portals</li>
+                <li>Updates on status, corrections and renewals</li>
+              </ul>
+              <p class="detail-small">
+                Application assistance via WhatsApp only: +91 72047 95308
+              </p>
+            </div>
+            <div>
+              <img
+                src="images/scholarships.png"
+                alt="Scholarships and Educational Loans Poster"
+              />
+            </div>
+          </div>
+
+          <div class="three-cols">
+            <div class="box">
+              <h3>SSP Scholarship (Karnataka)</h3>
+              <ul>
+                <li>Pre‑matric & post‑matric schemes</li>
+                <li>Minority, SC, ST, OBC scholarships</li>
+                <li>Merit & income‑based schemes</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>NSP Scholarship (National)</h3>
+              <ul>
+                <li>State & Central government scholarships</li>
+                <li>Minority & reserved‑category schemes</li>
+                <li>Merit‑based & external scholarships</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>KMDC Loan</h3>
+              <ul>
+                <li>Educational loans for minority students</li>
+                <li>Subsidised repayment facility</li>
+                <li>Low interest rate options</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXAMS -->
+      <section id="exams">
+        <div class="container">
+          <h2 class="section-title">Government Exam Application Assistance</h2>
+          <div class="detail">
+            <div>
+              <h3>Apply Correctly for Major Exams</h3>
+              <p>
+                Falcon Services helps you fill forms correctly, upload proper
+                documents and stay updated on exam notifications.
+              </p>
+              <ul>
+                <li>Application filling & document upload</li>
+                <li>Notification guidance and important dates</li>
+                <li>Admit card download and basic support</li>
+              </ul>
+              <p class="detail-small">
+                WhatsApp for exam support: +91 91104 57520 • +91 72047 95308
+              </p>
+            </div>
+            <div>
+              <img
+                src="images/exams.png"
+                alt="Government Exam Assistance Poster"
+              />
+            </div>
+          </div>
+
+          <div class="three-cols">
+            <div class="box"><h3>UPSC & Civil Services</h3></div>
+            <div class="box"><h3>SSC & Staff Selection</h3></div>
+            <div class="box"><h3>RRB Railway Exams</h3></div>
+            <div class="box"><h3>Banking (IBPS, SBI & others)</h3></div>
+            <div class="box"><h3>KPSC & State Exams</h3></div>
+            <div class="box"><h3>Police, NET & Defence Exams</h3></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT STRIP -->
+      <section id="contact" class="contact-strip">
+        <div class="container contact-inner">
+          <div>
+            <h2
+              style="font-size: 1.4rem; margin-bottom: 0.4rem; color: #e5e7eb"
+            >
+              Contact Falcon Services
+            </h2>
+            <p style="font-size: 0.9rem">
+              Message on WhatsApp for any service. Available 6 AM – 11 PM, 7
+              days a week.
+            </p>
+          </div>
+          <div class="contact-numbers">
+            <p><strong>Railway Tickets:</strong> 81051 24566 • 72047 95308</p>
+            <p><strong>Govt Docs / Scholarships:</strong> 72047 95308</p>
+            <p><strong>Design & Printing:</strong> 90190 51337 • 72047 95308</p>
+            <p><strong>Exam Applications:</strong> 91104 57520 • 72047 95308</p>
+          </div>
+          <a href="https://wa.me/917204795308" class="btn btn-primary"
+            >Open WhatsApp</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        © 2025 Falcon Services. Independent assistance centre. All logos/images
+        are for information only.
+      </p>
+    </footer>
+
+    <script>
+      // mobile menu toggle
+      const toggle = document.querySelector(".nav-toggle");
+      const navLinks = document.getElementById("navLinks");
+      toggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+    </script>
+  </body>
+</html>
